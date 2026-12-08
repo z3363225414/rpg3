@@ -1,0 +1,32 @@
+name: Benchmark Cloud Blender 4.2 Speed (Cycles Fast vs EEVEE Next)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Blender 4.2.9 Linux
+        uses: actions/cache@v4
+        with:
+          path: /tmp/blender-4.2.9-linux-x64
+          key: blender-4.2.9-linux-x64-v1
+
+      - name: Install Blender 4.2.9 & Mesa/Xvfb
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libx11-6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 xvfb libgl1-mesa-dri mesa-utils
+          if [ ! -x /tmp/blender-4.2.9-linux-x64/blender ]; then
+            curl -L --retry 5 --retry-delay 3 -o /tmp/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz
+            tar -xf /tmp/blender.tar.xz -C /tmp
+            rm -f /tmp/blender.tar.xz
+          fi
+
+      - name: Run 1080p speed benchmark
+        run: |
+          /tmp/blender-4.2.9-linux-x64/blender --background --python blender_src/bench_speed.py -- cycles8
+          /tmp/blender-4.2.9-linux-x64/blender --background --python blender_src/bench_speed.py -- cycles6
+          xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/blender-4.2.9-linux-x64/blender --background --python blender_src/bench_speed.py -- eevee || echo "EEVEE_FAILED"
