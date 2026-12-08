@@ -87,13 +87,14 @@ def main(ep="ep11-rpg-mods"):
             ass_lines.append(f"Dialogue: 1,{ass_time(s0)},{ass_time(s1)},BadgeTitle,,0,0,0,,{{\\fad(350,350)}}{bt}")
             ass_lines.append(f"Dialogue: 1,{ass_time(s0)},{ass_time(s1)},BadgeSub,,0,0,0,,{{\\fad(350,350)}}{bs}")
 
-        for ln in sc.get("lines", []):
-            st = ln["start"]
-            et = ln["end"]
-            txt = ln["sub"].strip()
-            ass_lines.append(f"Dialogue: 2,{ass_time(st)},{ass_time(et)},Narrator,,0,0,0,,{{\\fad(80,80)}}{txt}")
-            srt_items.append(f"{idx}\n{srt_time(st)} --> {srt_time(et)}\n{txt}\n")
-            idx += 1
+    all_lines = tl.get("lines") or [ln for sc in tl["scenes"] for ln in sc.get("lines", [])]
+    for ln in all_lines:
+        st = ln["start"]
+        et = ln["end"]
+        txt = ln["sub"].strip()
+        ass_lines.append(f"Dialogue: 2,{ass_time(st)},{ass_time(et)},Narrator,,0,0,0,,{{\\fad(80,80)}}{txt}")
+        srt_items.append(f"{idx}\n{srt_time(st)} --> {srt_time(et)}\n{txt}\n")
+        idx += 1
 
     ass_p = os.path.join(out_dir, "ep11-rpg-mods.ass")
     srt_p = os.path.join(out_dir, "ep11-rpg-mods-1080p60-完整.srt")
