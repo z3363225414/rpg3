@@ -1,0 +1,137 @@
+[
+ {
+  "t": 0.2,
+  "sfx": "score",
+  "scene": "open",
+  "name": "bloom"
+ },
+ {
+  "t": 1.4,
+  "sfx": "swell",
+  "scene": "open"
+ },
+ {
+  "t": 2.4,
+  "sfx": "shatter",
+  "scene": "open"
+ },
+ {
+  "t": 31.732,
+  "sfx": "whoosh",
+  "scene": "tf_lock"
+ },
+ {
+  "t": 31.982,
+  "sfx": "score",
+  "scene": "tf_lock",
+  "name": "beyond"
+ },
+ {
+  "t": 64.314,
+  "sfx": "whoosh",
+  "scene": "tf_boss"
+ },
+ {
+  "t": 64.564,
+  "sfx": "score",
+  "scene": "tf_boss",
+  "name": "chain"
+ },
+ {
+  "t": 94.828,
+  "sfx": "whoosh",
+  "scene": "iaf_world"
+ },
+ {
+  "t": 95.078,
+  "sfx": "score",
+  "scene": "iaf_world",
+  "name": "beyond"
+ },
+ {
+  "t": 95.478,
+  "sfx": "braam",
+  "scene": "iaf_world"
+ },
+ {
+  "t": 127.613,
+  "sfx": "whoosh",
+  "scene": "iaf_forge"
+ },
+ {
+  "t": 127.863,
+  "sfx": "score",
+  "scene": "iaf_forge",
+  "name": "question"
+ },
+ {
+  "t": 159.913,
+  "sfx": "whoosh",
+  "scene": "iaf_gear"
+ },
+ {
+  "t": 160.163,
+  "sfx": "score",
+  "scene": "iaf_gear",
+  "name": "bloom"
+ },
+ {
+  "t": 160.463,
+  "sfx": "equip",
+  "scene": "iaf_gear"
+ },
+ {
+  "t": 180.433,
+  "sfx": "whoosh",
+  "scene": "cat_eyes"
+ },
+ {
+  "t": 180.683,
+  "sfx": "score",
+  "scene": "cat_eyes",
+  "name": "chain"
+ },
+ {
+  "t": 212.609,
+  "sfx": "whoosh",
+  "scene": "cat_ignis"
+ },
+ {
+  "t": 212.859,
+  "sfx": "score",
+  "scene": "cat_ignis",
+  "name": "peak"
+ },
+ {
+  "t": 213.159,
+  "sfx": "braam",
+  "scene": "cat_ignis"
+ },
+ {
+  "t": 243.133,
+  "sfx": "whoosh",
+  "scene": "cat_mech"
+ },
+ {
+  "t": 243.383,
+  "sfx": "score",
+  "scene": "cat_mech",
+  "name": "chain"
+ },
+ {
+  "t": 269.173,
+  "sfx": "whoosh",
+  "scene": "ending"
+ },
+ {
+  "t": 269.423,
+  "sfx": "score",
+  "scene": "ending",
+  "name": "outro"
+ },
+ {
+  "t": 269.623,
+  "sfx": "swell",
+  "scene": "ending"
+ }
+]
