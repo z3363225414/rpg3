@@ -781,6 +781,7 @@ def main():
     json.dump(tl, open(os.path.join(data, 'timeline.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     with open(os.path.join(data, 'timeline.js'), 'w', encoding='utf-8') as f:
         f.write('window.TIMELINE = ' + json.dumps(tl, ensure_ascii=False) + ';\n')
+    os.makedirs(os.path.join(epdir, 'out'), exist_ok=True)
     with open(os.path.join(epdir, 'out', 'subtitles.srt'), 'w', encoding='utf-8') as f:
         for i, ln in enumerate(lines, 1):
             f.write(f"{i}\n{srt_time(ln['start'])} --> {srt_time(ln['end'])}\n{ln['sub']}\n\n")
