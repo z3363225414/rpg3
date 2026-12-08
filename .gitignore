@@ -8,8 +8,8 @@ __pycache__/
 */data/*.wav
 # 每句旁白（FLAC）随仓库提交（EP02 起），见 tools/tts.py
 */data/tts/
-!ep09-rpgcraft/data/tts/
-ep09-rpgcraft/data/tts/*.wav
+!ep11-rpg-mods/data/tts/
+ep11-rpg-mods/data/tts/*.wav
 # 分段渲染的中间结果（tools/render_parts.sh；COMMIT=1 时才强制提交）
 */out/parts/
 ep09-rpgcraft-preview-*.mp4

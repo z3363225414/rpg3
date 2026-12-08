@@ -219,10 +219,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$EP/data/tts/" "$EP/data/timeline.json" "$EP/data/timeline.js" "$EP/data/narration.flac"
-          [ -f "$EP/data/cues.json" ] && git add "$EP/data/cues.json" || true
-          [ -f "$EP/assets/audio/mix.m4a" ] && git add "$EP/assets/audio/mix.m4a" || true
-          [ -f "$EP/out/subtitles.srt" ] && git add "$EP/out/subtitles.srt" || true
+          git add -f "$EP/data/tts/" "$EP/data/timeline.json" "$EP/data/timeline.js" "$EP/data/narration.flac"
+          [ -f "$EP/data/cues.json" ] && git add -f "$EP/data/cues.json" || true
+          [ -f "$EP/assets/audio/mix.m4a" ] && git add -f "$EP/assets/audio/mix.m4a" || true
+          [ -f "$EP/out/subtitles.srt" ] && git add -f "$EP/out/subtitles.srt" || true
           if ! git diff --cached --quiet; then
             git commit -m "$EP: cloud Qwen3-TTS narration + real timeline + S4 mix"
             git pull --rebase origin "${GITHUB_REF_NAME}"
