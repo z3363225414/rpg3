@@ -185,14 +185,20 @@ jobs:
           merge-multiple: true
           path: ${{ inputs.ep }}/data/tts
 
-      - name: Install deps & SenseVoice
+      - name: Restore cached SenseVoice model
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: models-${{ needs.plan.outputs.model_name }}-sensevoice-v1
+
+      - name: Install deps & ensure SenseVoice
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
-          pip install -q sherpa-onnx numpy soundfile scipy praat-parselmouth
+          pip install -q sherpa-onnx numpy soundfile scipy
           mkdir -p models
           SV="sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17"
           if [ ! -f "models/$SV/model.int8.onnx" ] && [ ! -f "models/$SV/model.onnx" ]; then
-            curl -sSL --retry 5 "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/${SV}.tar.bz2" | tar -xjf - -C models
+            curl -sSL --retry 5 --max-time 180 "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/${SV}.tar.bz2" | tar -xjf - -C models
           fi
 
       - name: Build real timeline, narration & S4 audio mix
